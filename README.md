@@ -9,7 +9,7 @@
 [<img src="https://github.com/vEnhance/von/actions/workflows/pytest.yml/badge.svg" alt="von status">](https://github.com/vEnhance/von/actions)
 
 [<img src="https://img.shields.io/badge/python%20style-black-000000.svg" alt="style: black">](https://github.com/psf/black)
-[<img src="https://img.shields.io/badge/types-pyright-00cca7.svg" alt="types: pyright">](https://github.com/Microsoft/pyright)
+[<img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ty/main/assets/badge/v0.json" alt="types: ty">](https://github.com/astral-sh/ty)
 [<img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json" alt="lint: ruff">](https://github.com/astral-sh/ruff)
 ![Forks](https://img.shields.io/github/forks/vEnhance/von)
 ![Stars](https://img.shields.io/github/stars/vEnhance/von)
