@@ -81,15 +81,20 @@ To exit VON, type an EOF character (usually Ctrl-D).
 - `edit "Shortlist 2016 G2"` or `edit "16SLG2"`: edit entry for problem in database
 
 1. Metadata is stored at the top of each file after being added.
+
 2. Problems must have a _source_ like "Shortlist 2016 G2".
+
 3. Problems should also have a description, and a set of tags.
    If a tag is specified as a sorting tag in `config`,
    it will be displayed differently,
    but otherwise functionally equivalently.
+
 4. Problems can also have an "author" attribute, which is displayed.
+
 5. Problems can also have a "hardness" attribute, an integer,
    which is displayed differently by the user interface.
    You can pick any scale you want; [here is mine][mohs].
+
 6. Problems can be marked as _SECRET_.
    Problems marked as SECRET will appear in searches,
    but will be replaced by placeholders (unless `--brave` is passed).
