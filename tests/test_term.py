@@ -1,11 +1,13 @@
 import re
 import subprocess
 import sys
+from dataclasses import replace
 
 import pytest
 
 from von import controller
 from von.controller import COMMANDS, dispatch
+from von.rc import Config, OSName, set_config
 from von.term import VonTerminal
 
 
@@ -114,7 +116,10 @@ class TestTerminal:
 
 
 class TestPrompt:
-    def test_readline_markers(self, monkeypatch: pytest.MonkeyPatch):
+    def test_readline_markers(
+        self, monkeypatch: pytest.MonkeyPatch, von_config: Config
+    ):
+        set_config(replace(von_config, os="linux"))
         monkeypatch.setattr(sys.stdin, "isatty", lambda: True, raising=False)
         prompt = VonTerminal().make_prompt()
         # every escape sequence must be wrapped in \001...\002
@@ -125,7 +130,15 @@ class TestPrompt:
         assert visible.startswith("VON/")
         assert visible.endswith("\n:) ")
 
-    def test_no_markers_without_tty(self, monkeypatch: pytest.MonkeyPatch):
-        monkeypatch.setattr(sys.stdin, "isatty", lambda: False, raising=False)
+    @pytest.mark.parametrize(("os_name", "tty"), [("linux", False), ("windows", True)])
+    def test_no_readline_markers(
+        self,
+        monkeypatch: pytest.MonkeyPatch,
+        von_config: Config,
+        os_name: OSName,
+        tty: bool,
+    ):
+        set_config(replace(von_config, os=os_name))
+        monkeypatch.setattr(sys.stdin, "isatty", lambda: tty, raising=False)
         prompt = VonTerminal().make_prompt()
         assert "\001" not in prompt and "\002" not in prompt

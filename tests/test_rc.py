@@ -42,7 +42,7 @@ class TestFromDict:
         assert cfg.color is True
         assert cfg.evil_path is None
         assert cfg.abbreviations == {}
-        assert cfg.index_path == "/db/index"
+        assert cfg.index_path == str(Path("/db/index"))
 
     def test_expands_user(self):
         cfg = Config.from_dict(
@@ -84,9 +84,9 @@ class TestConfigIsLive:
         assert view.APPLY_COLOR("RED", "x") == "x"
 
     def test_base_path(self, von_config: Config, tmp_path: Path):
-        assert model.completePath("a.tex") == f"{von_config.base_path}/a.tex"
+        assert model.completePath("a.tex") == str(Path(von_config.base_path) / "a.tex")
         set_config(replace(von_config, base_path=str(tmp_path)))
-        assert model.completePath("a.tex") == f"{tmp_path}/a.tex"
+        assert model.completePath("a.tex") == str(tmp_path / "a.tex")
 
     def test_puid_abbreviations(self, von_config: Config):
         assert inferPUID("USAMO 2000/6") == "00AMO6"
