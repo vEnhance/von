@@ -37,8 +37,8 @@ def main(argv: list[str]):
             logging.error("Not found")
         else:
             full_path = model.completePath(entry.path)
-            preview.make_preview(full_path)
-            subprocess.call([*shlex.split(config().editor), full_path])  # do editing
+            with preview.editing(full_path):
+                subprocess.call([*shlex.split(config().editor), full_path])
 
             problem = model.makeProblemFromPath(entry.path)
             new_entry = model.updateEntryByProblem(old_entry=entry, new_problem=problem)
