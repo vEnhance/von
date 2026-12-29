@@ -17,8 +17,8 @@ def von_config(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Conf
         d.mkdir(parents=True)
     (config_dir / "config").write_text(
         f"""name: "Test Author"
-base_path: "{base_path}"
-von_tmp_path: "{tmp_dir}"
+base_path: "{base_path.as_posix()}"
+von_tmp_path: "{tmp_dir.as_posix()}"
 tags: ["easy", "medium", "hard"]
 """
     )
