@@ -28,7 +28,7 @@ def getOtisUsedSources() -> list[str] | None:
 
 
 def shortenPath(path: str):
-    return os.path.relpath(path, config().base_path)
+    return Path(os.path.relpath(path, config().base_path)).as_posix()
 
 
 def completePath(path: str):
@@ -267,7 +267,7 @@ def getcwd():
     true_dir = os.getcwd()
     base_path = config().base_path
     if true_dir.startswith(base_path) and true_dir != base_path:
-        return os.path.relpath(true_dir, base_path)
+        return shortenPath(true_dir)
     else:
         return ""
 

@@ -76,10 +76,7 @@ class TestCacheCommands:
             "  1 IMO 2005/3       25M Inequality again #medium",
             "  2 USAMO 2000/6     40M [TA] Fiendish inequality #hard",
         ]
-        assert run("paths").splitlines() == [
-            str(Path("imo/05IMO3.tex")),
-            str(Path("usamo/00AMO6.tex")),
-        ]
+        assert run("paths").splitlines() == ["imo/05IMO3.tex", "usamo/00AMO6.tex"]
         run("clear")
         assert run("status") == ""
 

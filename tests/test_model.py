@@ -50,7 +50,7 @@ class TestIndex:
             "USAMO 2000/6",
             "USAMO 2001/1",
         ]
-        assert index["IMO 2005/3"].path == str(Path("imo/05IMO3.tex"))
+        assert index["IMO 2005/3"].path == "imo/05IMO3.tex"
 
     def test_duplicate_sources(self, db: Path):
         write_problem(db, "dupe/x.tex", "IMO 2005/3")
@@ -63,7 +63,7 @@ class TestIndex:
         text = "source: ISL 2010 A1\ndesc: New one\ntags: [easy]\n---\nBody."
         p = model.addProblemByFileContents(str(db / "isl" / "10SLA1.tex"), text)
         assert p.source == "ISL 2010 A1"
-        assert p.path == str(Path("isl/10SLA1.tex"))
+        assert p.path == "isl/10SLA1.tex"
         assert model.VonIndex()["ISL 2010 A1"].desc == "New one"
 
     def test_update_entry_renames(self, db: Path):
