@@ -26,7 +26,7 @@ def default_config_path() -> Path:
         Path(
             os.environ.get("APPconfig")
             or os.environ.get("XDG_CONFIG_HOME")
-            or os.path.join(os.environ["HOME"], ".config")
+            or Path.home() / ".config"
         )
         / "von"
         / "config"
