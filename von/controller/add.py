@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 import traceback
 from argparse import Namespace
-from typing import Any, Callable
+from typing import Any
 
 import yaml
 from yaml.scanner import ScannerError
@@ -27,20 +27,20 @@ RE_URL = re.compile(
 def user_file_input(
     initial="",
     extension=".tmp",
-    pre_hook: Callable[[str], None] | None = None,
+    show_preview: bool = False,
     delete: bool = False,
 ):
     """Opens in $EDITOR a file with content 'initial'
     and 'extension', and returns edited file.
-    If pre_hook is not None, runs pre_hook(tf.name) before opening EDITOR.
+    If show_preview is True, point the preview at the file before opening EDITOR.
     If delete is True, delete the file afterwards.
     """
 
     with tempfile.NamedTemporaryFile(suffix=extension, delete=False) as tf:
         tf.write(initial.encode())
         filename = tf.name
-    if pre_hook is not None:
-        pre_hook(filename)
+    if show_preview:
+        preview.make_preview(filename)
     subprocess.run([*shlex.split(config().editor), filename])
 
     with open(filename, "r") as tf:
@@ -74,13 +74,10 @@ def solicit_user_for_content(raw_text: str, url: str, opts: Namespace):
         + raw_text
     )
 
-    def pre_hook(tempfile_name: str):
-        preview.make_preview(tempfile_name)
-
     while True:
         # TODO maybe give user instructions
         raw_ps = user_file_input(
-            initial=initial, extension="von.tex", pre_hook=pre_hook
+            initial=initial, extension="von.tex", show_preview=True
         )
 
         if raw_ps.count(SEPARATOR) >= 1:
